@@ -1,3 +1,9 @@
+"""Command-line to-do app.
+
+Provides commands to add, read, and delete tasks stored in a plain text file
+with simple deadline handling.
+"""
+
 import typer
 import datetime
 from datetime import date
