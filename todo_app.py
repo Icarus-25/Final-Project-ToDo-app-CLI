@@ -10,6 +10,20 @@ from datetime import date
 app=typer.Typer()
 @app.command()
 def add(t: str):
+    """Add a task to the to do list.
+
+    Prompts for deadline details, combines them with the task description, and
+    appends the formatted string to the ``tasks.txt`` file.
+
+    Args:
+        t (str): Task description passed from the command line.
+
+    Returns:
+        None: The function writes the task entry to disk without returning a value.
+
+    Raises:
+        typer.Abort: Raised if the user cancels the Typer prompt.
+    """
     time=''
     time = typer.prompt("deadline?(dd/mm/yyyy)")
     at=''
