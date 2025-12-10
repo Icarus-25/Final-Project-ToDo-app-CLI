@@ -34,6 +34,18 @@ def add(t: str):
     file1.close()
 @app.command()
 def read():
+    """Print saved tasks with deadlines and remaining time.
+
+    Reads entries from ``tasks.txt`` and reports each task along with the time
+    left until the deadline or an overdue notice.
+
+    Returns:
+        None: Outputs task details directly to stdout.
+
+    Raises:
+        FileNotFoundError: Raised if ``tasks.txt`` has not been created yet.
+        ValueError: Raised if a stored task has an unexpected date or time format.
+    """
     today1 = datetime.datetime.now()
     file1=open("tasks.txt",'r')
     res=file1.readlines()
