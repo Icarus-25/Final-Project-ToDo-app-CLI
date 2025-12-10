@@ -1,7 +1,6 @@
-"""Command-line to-do app.
+"""Simple command-line to-do app.
 
-Provides commands to add, read, and delete tasks stored in a plain text file
-with simple deadline handling.
+Lets you add, view, and remove tasks stored in a text file with basic deadlines.
 """
 
 import typer
@@ -10,19 +9,19 @@ from datetime import date
 app=typer.Typer()
 @app.command()
 def add(t: str):
-    """Add a task to the to do list.
+    """Add a task to the list.
 
-    Prompts for deadline details, combines them with the task description, and
-    appends the formatted string to the ``tasks.txt`` file.
+    Asks for a due date and time, combines them with the task text, and saves the
+    result to ``tasks.txt``.
 
     Args:
-        t (str): Task description passed from the command line.
+        t (str): Task text supplied from the command line.
 
     Returns:
-        None: The function writes the task entry to disk without returning a value.
+        None: Writes the task to the file and finishes.
 
     Raises:
-        typer.Abort: Raised if the user cancels the Typer prompt.
+        typer.Abort: The user cancels a prompt.
     """
     time=''
     time = typer.prompt("deadline?(dd/mm/yyyy)")
@@ -34,17 +33,17 @@ def add(t: str):
     file1.close()
 @app.command()
 def read():
-    """Print saved tasks with deadlines and remaining time.
+    """Show every saved task.
 
-    Reads entries from ``tasks.txt`` and reports each task along with the time
-    left until the deadline or an overdue notice.
+    Reads ``tasks.txt`` and prints each task with how much time is left or if it
+    is overdue.
 
     Returns:
-        None: Outputs task details directly to stdout.
+        None: Writes the task list to stdout.
 
     Raises:
-        FileNotFoundError: Raised if ``tasks.txt`` has not been created yet.
-        ValueError: Raised if a stored task has an unexpected date or time format.
+        FileNotFoundError: ``tasks.txt`` does not exist yet.
+        ValueError: A task entry uses an unexpected date or time format.
     """
     today1 = datetime.datetime.now()
     file1=open("tasks.txt",'r')
@@ -66,6 +65,20 @@ def read():
             print("Time left is:",lefttime)
 @app.command()
 def delete(num: int):
+    """Remove a task by number.
+
+    Rewrites ``tasks.txt`` and skips the entry that matches the chosen list
+    number.
+
+    Args:
+        num (int): 1-based task number shown by the ``read`` command.
+
+    Returns:
+        None: Updates the task file only.
+
+    Raises:
+        FileNotFoundError: ``tasks.txt`` cannot be found.
+    """
     with open(r"tasks.txt", 'r+') as fp:
         lines = fp.readlines()
         fp.seek(0)
