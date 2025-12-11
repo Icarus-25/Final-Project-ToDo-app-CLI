@@ -8,7 +8,7 @@ import datetime
 from datetime import date
 app=typer.Typer()
 @app.command()
-def add(t: str):
+def add(t: str) -> None:
     """Add a task to the list.
 
     Asks for a due date and time, combines them with the task text, and saves the
@@ -34,7 +34,7 @@ def add(t: str):
     file1.write(t)
     file1.close()
 @app.command()
-def read():
+def read() -> None:
     """Show every saved task.
 
     Reads ``tasks.txt`` and prints each task with how much time is left or if it
@@ -70,7 +70,7 @@ def read():
         else:
             print("Time left is:",lefttime)
 @app.command()
-def delete(num: int):
+def delete(num: int) -> None:
     """Remove a task by number.
 
     Rewrites ``tasks.txt`` and skips the entry that matches the chosen list
