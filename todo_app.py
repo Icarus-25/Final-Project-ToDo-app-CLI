@@ -27,6 +27,8 @@ def add(t: str):
     time = typer.prompt("deadline?(dd/mm/yyyy)")
     at=''
     at = typer.prompt("at?(HH:MM)")
+    # Keep every task in the same "dd/mm/yyyy at HH:MM text" layout so read()
+    # can look at the same character spots each time.
     t=time+" at "+at+" "+t+'\n'
     file1=open("tasks.txt",'a')
     file1.write(t)
@@ -51,12 +53,16 @@ def read():
     file1.close()
     for i in range(0,len(res)):
         u=res[i]
+        # Grab day, month, year, hour, and minute using the fixed character spots
+        # from the format saved in add().
         d=int(u[0]+u[1])
         m=int(u[3]+u[4])
         y=int(u[6]+u[7]+u[8]+u[9])
         h=int(u[14]+u[15])
         min=int(u[17]+u[18])
         now=datetime.datetime(y,m,d,h,min)
+        # When the deadline passes, this string starts with '-' so we can show
+        # that the task is overdue.
         lefttime=str(now-today1)
         print((i+1),". ",res[i])
         if(lefttime[0]=="-"):
@@ -83,6 +89,7 @@ def delete(num: int):
         lines = fp.readlines()
         fp.seek(0)
         fp.truncate()
+        # Write every line back except the one that matches the chosen number.
         for number, line in enumerate(lines):
             if number not in [num-1]:
                 fp.write(line)
